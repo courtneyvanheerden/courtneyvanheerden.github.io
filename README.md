@@ -45,6 +45,7 @@ Plain HTML, CSS and a little JavaScript. No build step and nothing to install. F
 | `work/evergreens.html` | Case study 04 |
 | `gallery.html` | Selected single pieces |
 | `tools.html` | Toolkit: the tools I use and what for |
+| `photography.html` | Photography, grouped into collections |
 
 Styles are in `css/style.css`; the brand colours and fonts are the variables at the top. Images are in `assets/img/`, brand logos in `assets/logos/`.
 
@@ -65,6 +66,10 @@ When it's ready to go live:
 4. Optional: add a custom domain such as `courtneyvanheerden.com` in the same Pages settings.
 
 The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
+
+## Photography page
+
+Photos live in `assets/photos/`. Each collection on `photography.html` is one `<section class="photo-collection">`; to add one (Pets, Landscapes, Wildlife, New York...), copy that section and follow the note above it. Use the `grid` layout for any mix of photo shapes. Export photos at about 2000px on the long side so they stay sharp when enlarged, and give each one alt text.
 
 ## Toolkit page
 
