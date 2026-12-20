@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -19,7 +19,10 @@
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html">Courtney van Heerden<span>.</span></a>
-    <nav class="nav" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="gallery.html">Gallery</a>
       <a href="photography.html">Photography</a>
@@ -35,13 +38,26 @@
        The portrait is assets/img/portrait-cutout.webp (background removed). -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
-      <p class="hero-hi">
-        <span class="hero-hi-pill">Hi there</span>
-      </p>
-      <h1 id="hero-title" class="hero-title">
-        <span class="line">I'm <span class="name">Courtney<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14"/></svg></span>,</span>
-        <span class="line sub">wildly creative, quietly different.</span>
-      </h1>
+      <div class="hero-copy">
+        <p class="hero-hi">
+          <span class="hero-hi-pill">Hi there</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line">I'm <span class="name">Courtney<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14"/></svg></span>,</span>
+          <span class="line sub">wildly creative, quietly different.</span>
+        </h1>
+        <div class="hero-extras">
+          <p class="hero-note">
+            <svg class="quote" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10C0 4 3 1 9 0l1 2C6 3 5 5 5 8h4v10H0Zm14 0V10c0-6 3-9 9-10l1 2c-4 1-5 3-5 6h4v10h-9Z"/></svg>
+            A little bit of nature, a lot of imagination, and creativity in everything.
+          </p>
+          <p class="hero-stat"><strong>5+ years</strong><span>designing for brands, from emails to packaging</span></p>
+        </div>
+        <div class="hero-cta">
+          <a class="cta-main" href="#work">See my work <span aria-hidden="true">&#8599;</span></a>
+          <a class="cta-alt" href="#contact">Say hello</a>
+        </div>
+      </div>
 
       <div class="hero-stage">
         <div class="blob blob-a" aria-hidden="true"></div>
@@ -69,16 +85,6 @@
           <li class="tag t4">Outdoor photography</li>
         </ul>
 
-        <p class="hero-note">
-          <svg class="quote" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10C0 4 3 1 9 0l1 2C6 3 5 5 5 8h4v10H0Zm14 0V10c0-6 3-9 9-10l1 2c-4 1-5 3-5 6h4v10h-9Z"/></svg>
-          A little bit of nature, a lot of imagination, and creativity in everything.
-        </p>
-        <p class="hero-stat"><strong>5+ years</strong><span>designing for brands, from emails to packaging</span></p>
-
-        <div class="hero-cta">
-          <a class="cta-main" href="#work">See my work <span aria-hidden="true">&#8599;</span></a>
-          <a class="cta-alt" href="#contact">Say hello</a>
-        </div>
       </div>
     </div>
   </section>
@@ -315,7 +321,7 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
-<script type="module" src="js/orb.js"></script>
+<script src="js/main.js?v=5"></script>
+<script type="module" src="js/orb.js?v=5"></script>
 </body>
 </html>

@@ -47,7 +47,9 @@ Plain HTML, CSS and a little JavaScript. No build step and nothing to install. F
 | `tools.html` | Toolkit: the tools I use and what for |
 | `photography.html` | Photography, grouped into collections |
 
-Styles are in `css/style.css`; the brand colours and fonts are the variables at the top. Images are in `assets/img/`, brand logos in `assets/logos/`.
+Styles are in `css/style.css`; the brand colours and fonts are the variables at the top.
+
+**After changing `css/style.css` or a file in `js/`,** raise the number in `?v=5` (to `?v=6`, and so on) where each page links to it. Browsers then load the new file instead of an old saved copy. A quick way: search the whole folder for `?v=5` and replace all. Images are in `assets/img/`, brand logos in `assets/logos/`.
 
 ## Before publishing
 

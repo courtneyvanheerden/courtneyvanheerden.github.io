@@ -7,6 +7,39 @@
     onScroll();
   }
 
+  // Burger menu (phones and tablets, up to 1024px wide)
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (header && toggle && nav) {
+    var setMenu = function (open, returnFocus) {
+      header.classList.toggle('nav-open', open);
+      document.body.classList.toggle('nav-locked', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) {
+        var first = nav.querySelector('a');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 50);
+      } else if (returnFocus) {
+        toggle.focus({ preventScroll: true });
+      }
+    };
+    toggle.addEventListener('click', function () { setMenu(!header.classList.contains('nav-open'), true); });
+    // a link to a section on this page: close the menu so the page can scroll there
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
+    document.addEventListener('keydown', function (e) {
+      if (!header.classList.contains('nav-open')) return;
+      if (e.key === 'Escape') { setMenu(false, true); return; }
+      if (e.key === 'Tab') {
+        // keep focus on the menu button and links while the menu is open
+        var f = [toggle].concat([].slice.call(nav.querySelectorAll('a')));
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, false); });
+  }
+
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
