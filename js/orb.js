@@ -87,7 +87,9 @@ function start(section) {
   ))).then(() => { section.classList.add('orb-ready'); });
 
   // How fast the ring turns on its own, in turns per minute. Raise for faster.
-  const SPIN_TURNS_PER_MINUTE = 2.4;
+  const SPIN_TURNS_PER_MINUTE = 1.5;
+  // Direction, seen from above: 1 = clockwise (the front card drifts left), -1 = anticlockwise.
+  const SPIN_DIRECTION = 1;
 
   // ---------- State ----------
   let theta = 0;              // ring rotation
@@ -304,7 +306,7 @@ function start(section) {
     } else if (!dragging) {
       velocity *= Math.pow(0.04, dt);
       theta += velocity;
-      if (hovered === -1 && opened === -1 && Math.abs(velocity) < 0.002) theta += dt * (SPIN_TURNS_PER_MINUTE * Math.PI * 2 / 60);
+      if (hovered === -1 && opened === -1 && Math.abs(velocity) < 0.002) theta -= SPIN_DIRECTION * dt * (SPIN_TURNS_PER_MINUTE * Math.PI * 2 / 60);
     }
     ring.rotation.y = theta;
 

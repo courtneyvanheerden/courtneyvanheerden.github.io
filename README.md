@@ -75,6 +75,6 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
 The Work section on the home page is a Three.js scene (`js/orb.js`, with Three.js r170 saved in `js/vendor/`).
 - The numbered project list under the carousel is the real content. Each link's `data-cover` (images) and `data-layout` (`single`, `two`, `emails`, `quad`) decide how that project's 3D card is drawn.
 - The text and images that open when a project is clicked are the `.od-panel` blocks in `index.html`. Edit them there.
-- The ring's speed is `SPIN_TURNS_PER_MINUTE` near the top of `js/orb.js`.
+- The ring's speed and direction are `SPIN_TURNS_PER_MINUTE` and `SPIN_DIRECTION` near the top of `js/orb.js`.
 - `index.html#project-02` opens straight into a project, which is handy for sharing.
 - Visitors with reduced motion turned on, or without WebGL, see the list as cards with thumbnails instead.
